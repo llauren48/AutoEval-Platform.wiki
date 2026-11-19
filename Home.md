@@ -8,6 +8,6 @@
 议题三：性能指标采集 | TPS/QPS、TTFT、TPOT 等指标采集及图表展示 | 低
 议题四：性能测评接入 | 普通性能测评、AgentX 性能测评及报告展示 | 高
 
-<h2><span>四、其他会议要求</span></h2><ol start="1"><li><p><strong><span>优先保障交付：</span></strong><span> 第一阶段以实际可用为目标，控制需求范围，避免过度设计。</span></p></li><li><p><strong><span>完善基础能力：</span></strong><span> 同步检查数据集适配、执行资源配置、Docker 环境等已有功能，保证测评任务稳定运行。</span></p></li><li><p><strong><span>测试数据准备：</span></strong><span> 逐步通过平台执行真实测评任务，积累可用于历史结果对比的基准数据。</span></p></li><li><p><strong><span>每日进度跟踪：</span></strong><span> 建立任务跟踪表，明确责任人及交付时间，每日检查进展，确保 11 月底阶段目标顺利完成。</span></p></li></ol><!--EndFragment-->
+<!--EndFragment-->
 </body>
 </html>
