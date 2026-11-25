@@ -1,6 +1,6 @@
 ### AutoEval 后续需求总表
 
-目标版本 **1.0.0**。**2026-11-25** 依据已合入主线的 [PR #25][pr25] 和 11 月 23 日的[真实 SSH 验收记录][perfaccept]更新 R04–R06。其余条目沿用 2026-11-21 对 [`main@a742e86`][main] 的核对结果。
+目标版本 **1.0.0**。**2026-11-25** 依据已合入主线的 [PR #25][pr25] 和 11 月 23 日的[真实 SSH 验收记录][perfaccept]更新 R04–R06，并依据 [PR #10][pr10] 核对 R12 的合入与验收范围。其余条目沿用 2026-11-21 对 [`main@a742e86`][main] 的核对结果。
 
 | 编号 | 需求 | 开发状态 | 主线已有能力与验证 | 待交付或验收范围 | 优先级 | 截止时间 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -15,7 +15,7 @@
 | R09 | AISBench 在线异常检测 | 待验证方案 | 已有 AISBench 任务状态、日志及终态监控；仓库验证记录覆盖监控协议及任务级取消。[监控记录][monitor] | 先确认能否在生成过程中读取单 Case 输出，再验证命令行开关、重复乱码或循环输出检测、仅终止异常 Case、保留记录并继续后续 Case。 | 中 | 2026-11-30，先验证方案 |
 | R10 | 精度测评过程的性能指标与图表 | 部分实现 | 已展示原生记录提供的 Case 耗时及输入/输出 Token，缺失值显示「未采集」。[Case 指标口径][metrics] | 补齐精度测评运行时的 TPS、QPS、端到端耗时采集及图表；按流式能力采集 TTFT，先评估 TPOT 采集成本。 | 低 | 待定，一期非重点 |
 | R11 | Bad Case 资产沉淀及自动归因能力 | 部分实现 | 已支持按可疑度筛选、查看判定信号，并导出当前及历史证据分析包；报告级手动分析有独立验证记录。[Badcase 分析包][pr7] · [报告分析验收][analysis] | 原表未规定资产管理及自动归因的验收口径；待明确资产如何保存复用、归因结果如何核验。 | 低 | 待定，一期非重点 |
-| R12 | 取消后续跑测评 | 续跑未合入 | 主线已有统一任务取消接口与状态恢复机制，公开接口清单中尚无统一测评续跑入口。[统一任务][tasks] · [接口清单][api] | 确认取消并释放资源后由用户发起续跑；沿用冻结模型、配置及清单，复用证据可用的成功样本，只调度剩余项。验收须核对结果未知样本、取消及尝试历史、结果完整性和重复请求幂等。 | 高 | 2026-11-30 |
+| R12 | 取消后续跑测评 | 已合入，受控验收通过 | 2026-11-22 合入主线。在任务列表选择「续跑测评」，预览待执行样本及阻塞原因，确认后在原任务创建新轮次。受控执行器已验证精确选样、取消、幂等、丢失回执和报告归档。[合入与验收记录][pr10] · [预览与确认接口][resumeapi] | 服务端隔离验收使用固定结果。PR 记录中的线上真实 Case 因资源变更及样本状态未决，确认返回 409；该次核验未产生新的模型执行记录。 | 高 | 2026-11-30 |
 | R13 | 按任务创建独立执行容器 | 已合入，专项验收通过 | 每次新建测评为每个数据集子任务创建独立容器，同一 SSH 主机可承载多个子任务，按容量启动。已有真实 SSH 上的 AISBench 受控作业、Harbor 离线原生作业的 Worker 归档与回收、同主机取消隔离，以及 PEIR / AgentX 调度契约记录。[合入 PR][pr9] · [分项验收][r13] | 四数据集并发已用 PostgreSQL 与模拟执行接口验证；真机记录覆盖四个临时预检容器及记录复用。四个正式容器在真机同时运行的时长尚无实测记录。 | 高 | 2026-11-30 |
 
 [main]: https://github.com/llauren48/AutoEval-Platform/tree/a742e86c749259832c7f97eab5f8e8a1b18437ef
@@ -40,3 +40,5 @@
 [infer]: https://github.com/llauren48/AutoEval-Platform/blob/347b3352ecfeaeb18f925a30518d9af7298a871d/docs/performance-acceptance-2026-11-23.md#普通推理
 [agentx]: https://github.com/llauren48/AutoEval-Platform/blob/347b3352ecfeaeb18f925a30518d9af7298a871d/docs/performance-acceptance-2026-11-23.md#agentx-轨迹回放
 [filtercheck]: https://github.com/llauren48/AutoEval-Platform/blob/347b3352ecfeaeb18f925a30518d9af7298a871d/backend/tests/browser_checks/test_console_performance.py
+[pr10]: https://github.com/llauren48/AutoEval-Platform/pull/10
+[resumeapi]: https://github.com/llauren48/AutoEval-Platform/blob/347b3352ecfeaeb18f925a30518d9af7298a871d/backend/src/autoeval/evaluation/evaluation_tasks.py#L135-L203
